@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: helpdesk-web
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: DJANGO_ENV
+        value: prod
+      - key: PYTHONUNBUFFERED
+        value: 1
+    healthCheckPath: /
+
+
+databases:
+  - name: helpdesk-db
+    plan: free
+    databaseName: helpdesk_db
+    user: helpdesk_user
+
